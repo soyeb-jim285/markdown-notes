@@ -9,13 +9,13 @@ More pictures: [dark](docs/screenshots/desktop-dark.png), [diagram over the whol
 ## Run it
 
 ```sh
-docker build -t markdown-notes:0.1.1 .
+docker build -t markdown-notes:0.1.2 .
 
 docker run -d --name notes \
   -p 127.0.0.1:3000:3000 \
   -v markdown-notes:/data \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
-  markdown-notes:0.1.1
+  markdown-notes:0.1.2
 ```
 
 Open <http://localhost:3000>. The first start adds two notes: "Welcome", and "Everything you can write", which shows each feature with its source.
@@ -34,7 +34,7 @@ If you open the app under another name, such as `notes.example.com` behind a pro
 - Right-click in the editor to format the selected text, change its case, or turn lines into a heading or list. Shift and right-click opens the browser's own menu, with spelling suggestions.
 - Type `/` on an empty line, or press Insert, to add a table, math, a diagram, a plot or a chart.
 - Type `[[` to link a note: `[[Note]]`, `[[Note|other text]]`, `[[Note#Heading]]`. A link to a note that does not exist is red and offers to create it. Each note lists the notes that link to it.
-- Paste or drop an image (PNG, JPEG, GIF, WebP, AVIF, up to 10 MB).
+- Paste or drop an image (PNG, JPEG, GIF, WebP, AVIF, up to 10 MB). Click it in the preview to fill the window, zoom and move it.
 - Tick a task in the preview. The source changes too.
 - Import and download `.md` files.
 

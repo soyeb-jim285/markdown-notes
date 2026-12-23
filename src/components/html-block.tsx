@@ -46,6 +46,13 @@ function enhance(root: HTMLElement, again: () => void): Nested[] {
     const { external } = image.dataset
     if (!external) {
       image.loading = 'lazy'
+      // An image inside a link keeps the link.
+      if (!image.closest('a')) {
+        image.tabIndex = 0
+        image.role = 'button'
+        image.dataset.zoom = ''
+        image.title ||= 'Click to fill the window'
+      }
       continue
     }
     const link = Object.assign(document.createElement('a'), { className: 'external-image', target: '_blank', rel: 'noopener noreferrer', textContent: `${image.alt || 'Image'} (on ${URL.parse(external)?.host ?? 'another site'})` })

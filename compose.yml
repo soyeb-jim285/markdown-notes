@@ -1,7 +1,7 @@
 services:
   notes:
     build: .
-    image: markdown-notes:0.1.1
+    image: markdown-notes:0.1.2
     # Only this computer can open it. There is no login yet: do not publish it on other addresses.
     ports: ['127.0.0.1:3000:3000']
     volumes: ['notes:/data']

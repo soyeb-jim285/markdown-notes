@@ -2,7 +2,7 @@ import mermaid from 'mermaid'
 import { useEffect, useState } from 'react'
 import { sanitizeSvg } from '@/lib/sanitize'
 import { FONT, useColors, type Colors } from './colors'
-import { FigureFrame, type Size, type View } from './frame'
+import { FigureFrame, fitPicture, restPicture, type Size, type View } from './frame'
 
 type Picture = { svg: string; w: number; h: number; type: string }
 
@@ -42,12 +42,6 @@ function draw(source: string, colors: Colors, dark: boolean) {
   return picture
 }
 
-/** The scale and place at which the whole picture is in the frame. */
-function rest({ w, h }: Picture, size: Size, max: number) {
-  const scale = Math.min(max, (size.w - 32) / w, (size.h - 32) / h)
-  return { scale, x: (size.w - w * scale) / 2, y: (size.h - h * scale) / 2 }
-}
-
 export default function Mermaid({ source }: { source: string }) {
   const colors = useColors()
   const [state, setState] = useState<{ picture?: Picture; error?: string }>({})
@@ -70,14 +64,9 @@ export default function Mermaid({ source }: { source: string }) {
       height={(width) => (picture ? Math.max(140, Math.min(560, picture.h * Math.min(1, (width - 32) / picture.w) + 32)) : 160)}
       zoom={[0.3, 40]}
       bounded
-      fit={picture && ((_, size) => {
-        const home = rest(picture, size, 1)
-        const all = rest(picture, size, 8)
-        const s = all.scale / home.scale
-        return { sx: s, sy: s, x: all.x - home.x * s, y: all.y - home.y * s }
-      })}
+      fit={picture && ((_, size) => fitPicture(picture, size))}
       draw={picture && ((view: View, size: Size) => {
-        const home = rest(picture, size, 1)
+        const home = restPicture(picture, size, 1)
         // The view box moves, not a CSS transform: the browser draws the shapes again at every zoom, so they stay sharp.
         const scale = home.scale * view.sx
         const [x, y] = [home.x * view.sx + view.x, home.y * view.sy + view.y]

@@ -253,7 +253,7 @@ export function createApp(store: Store, options: { webRoot?: string; scalarFile?
 
   app.doc31('/api/openapi.json', {
     openapi: '3.1.0',
-    info: { title: 'Markdown Notes API', version: '0.1.1', description: 'Notes in Markdown, with search, backlinks and images. Changes are only accepted from the same origin, or from programs that send no `Origin`.' },
+    info: { title: 'Markdown Notes API', version: '0.1.2', description: 'Notes in Markdown, with search, backlinks and images. Changes are only accepted from the same origin, or from programs that send no `Origin`.' },
     servers: [{ url: '/' }],
     tags: [{ name: 'Notes' }, { name: 'Attachments' }, { name: 'System' }],
   })

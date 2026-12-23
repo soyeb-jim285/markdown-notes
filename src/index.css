@@ -282,6 +282,9 @@
   }
 
   /* Figures lie on squared paper. The squares move and grow with the picture. */
+  img[data-zoom] {
+    cursor: zoom-in;
+  }
   /* It covers everything, so nothing behind it needs a blur. */
   [data-slot="dialog-overlay"]:has(+ .figure-window) {
     display: none;

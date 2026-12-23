@@ -1,9 +1,12 @@
-import { memo, useRef, type MouseEvent } from 'react'
+import { lazy, memo, Suspense, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { toast } from 'sonner'
 import { Figure } from '@/figures'
+import type { Picture } from '@/figures/image'
 import type { Backlinks } from '@/lib/api'
 import { matchKeys, type Block } from '@/lib/markdown'
 import { HtmlBlock } from './html-block'
+
+const ImageWindow = lazy(() => import('@/figures/image'))
 
 type Props = {
   blocks: Block[]
@@ -23,8 +26,20 @@ export const Preview = memo(function Preview({ blocks, backlinks, onOpen, onNewN
     source.current = blocks
   }
 
+  const [picture, setPicture] = useState<(Picture & { from: HTMLImageElement }) | null>(null)
+  const enlarge = (target: EventTarget) => {
+    // One that did not load has no size.
+    if (!(target instanceof HTMLImageElement) || target.dataset.zoom === undefined || !target.naturalWidth) return false
+    setPicture({ src: target.currentSrc, alt: target.alt, w: target.naturalWidth, h: target.naturalHeight, from: target })
+    return true
+  }
+  const onKeyDown = (e: KeyboardEvent) => {
+    if ((e.key === 'Enter' || e.key === ' ') && enlarge(e.target)) e.preventDefault()
+  }
+
   const onClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement
+    if (enlarge(target)) return
     const copy = target.closest<HTMLElement>('[data-copy]')
     if (copy) {
       const text = copy.parentElement?.querySelector('pre')?.textContent ?? ''
@@ -59,13 +74,24 @@ export const Preview = memo(function Preview({ blocks, backlinks, onOpen, onNewN
 
   return (
     <>
-      <article ref={article} className="prose" onClick={onClick} aria-label="Preview">
+      <article ref={article} className="prose" onClick={onClick} onKeyDown={onKeyDown} aria-label="Preview">
         {last.current.map(({ key, block }) => (
           <div key={key} className="block-line" data-line={block.line}>
             {block.kind === 'html' ? <HtmlBlock html={block.html} /> : <Figure kind={block.kind} source={block.source} />}
           </div>
         ))}
       </article>
+      {picture && (
+        <Suspense>
+          <ImageWindow
+            picture={picture}
+            onClose={() => {
+              setPicture(null)
+              setTimeout(() => picture.from.focus({ preventScroll: true })) // after the window has let go of the focus
+            }}
+          />
+        </Suspense>
+      )}
       {backlinks.length > 0 && (
         <section className="backlinks" aria-label="Backlinks">
           <h2>Linked from</h2>

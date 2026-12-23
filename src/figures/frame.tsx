@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { downloadBlob } from '@/lib/download'
 import { cn } from '@/lib/utils'
 import { useColors } from './colors'
 import { savePng, saveSvg } from './export'
@@ -31,35 +32,55 @@ type FrameProps = {
   /** Keep a part of the picture in the frame. A plot has no end, so it does not need this. */
   bounded?: boolean
   controls?: ReactNode
+  /** An image that is saved as it is. */
+  file?: { url: string; name: string }
+}
+
+/** The scale and place at which a whole picture is in the frame. */
+export function restPicture({ w, h }: Size, size: Size, max: number) {
+  const scale = Math.min(max, (size.w - 32) / w, (size.h - 32) / h)
+  return { scale, x: (size.w - w * scale) / 2, y: (size.h - h * scale) / 2 }
+}
+/** The view in which it fills the frame, also when it is small. */
+export function fitPicture(picture: Size, size: Size): View {
+  const home = restPicture(picture, size, 1)
+  const all = restPicture(picture, size, 8)
+  const s = all.scale / home.scale
+  return { sx: s, sy: s, x: all.x - home.x * s, y: all.y - home.y * s }
 }
 
 /** The one viewer for diagrams, plots and charts: in the page, and again over the whole window. */
 export function FigureFrame(props: FrameProps) {
   const [full, setFull] = useState(false)
-  const close = () => setFull(false)
   return (
     <>
       <Stage {...props} onToggleFull={() => setFull(true)} />
-      <Dialog open={full} onOpenChange={(next) => !next && close()}>
-        <DialogContent
-          showCloseButton={false}
-          aria-describedby={undefined}
-          // No opening effect: scaling a large picture is slow, and it would be drawn twice.
-          className="figure-window inset-0 block size-full max-w-none translate-none animate-none! gap-0 rounded-none p-0 ring-0 sm:max-w-none"
-          onOpenAutoFocus={(e) => {
-            e.preventDefault()
-            ;(e.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-stage]')?.focus()
-          }}
-        >
-          <DialogTitle className="sr-only">{props.name}, whole window</DialogTitle>
-          <Stage {...props} full onToggleFull={close} />
-        </DialogContent>
-      </Dialog>
+      {full && <FigureWindow {...props} onClose={() => setFull(false)} />}
     </>
   )
 }
 
-function Stage({ name, label, source, error, height, draw, fit, zoom, bounded, controls, full, onToggleFull }: FrameProps & { full?: boolean; onToggleFull: () => void }) {
+export function FigureWindow({ onClose, ...props }: FrameProps & { onClose: () => void }) {
+  return (
+    <Dialog open onOpenChange={(next) => !next && onClose()}>
+      <DialogContent
+        showCloseButton={false}
+        aria-describedby={undefined}
+        // No opening effect: scaling a large picture is slow, and it would be drawn twice.
+        className="figure-window inset-0 block size-full max-w-none translate-none animate-none! gap-0 rounded-none p-0 ring-0 sm:max-w-none"
+        onOpenAutoFocus={(e) => {
+          e.preventDefault()
+          ;(e.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-stage]')?.focus()
+        }}
+      >
+        <DialogTitle className="sr-only">{props.name}, whole window</DialogTitle>
+        <Stage {...props} full onToggleFull={onClose} />
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function Stage({ name, label, source, error, height, draw, fit, zoom, bounded, controls, file, full, onToggleFull }: FrameProps & { full?: boolean; onToggleFull: () => void }) {
   const colors = useColors()
   const stage = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState<Size>({ w: 0, h: 0 })
@@ -145,13 +166,21 @@ function Stage({ name, label, source, error, height, draw, fit, zoom, bounded, c
     action()
   }
 
-  const save = async (how: typeof saveSvg) => {
+  const save = async (how: () => Promise<void>) => {
     try {
-      await how(stage.current!.querySelector('svg')!, colors.paper, name.toLowerCase())
+      await how()
     } catch (reason) {
       toast.error('The picture could not be saved.', { description: String(reason) })
     }
   }
+  const drawn = (how: typeof saveSvg) => save(() => how(stage.current!.querySelector('svg')!, colors.paper, name.toLowerCase()))
+  const saveFile = ({ url, name }: { url: string; name: string }) =>
+    save(async () => {
+      const response = await fetch(url)
+      if (!response.ok) throw new Error(`The server answered ${response.status}.`)
+      const blob = await response.blob()
+      downloadBlob(blob, `${name}.${blob.type.split('/')[1]?.split(/[+;]/)[0] ?? 'png'}`)
+    })
   const copy = () => navigator.clipboard.writeText(source).then(() => toast.success('Source copied'), () => toast.error('The browser did not allow copying.'))
 
   // Squared paper behind the picture. It moves and grows with it, so a zoom is easy to follow.
@@ -176,9 +205,9 @@ function Stage({ name, label, source, error, height, draw, fit, zoom, bounded, c
             <Button variant="ghost" size="icon-sm" aria-label={`More for this ${name.toLowerCase()}`}><EllipsisIcon /></Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-44">
-            <DropdownMenuItem onSelect={copy}><CopyIcon /> Copy source</DropdownMenuItem>
-            {draw && <DropdownMenuItem onSelect={() => save(saveSvg)}><DownloadIcon /> Download SVG</DropdownMenuItem>}
-            {draw && <DropdownMenuItem onSelect={() => save(savePng)}><ImageDownIcon /> Download PNG</DropdownMenuItem>}
+            {file ? <DropdownMenuItem onSelect={() => saveFile(file)}><DownloadIcon /> Download image</DropdownMenuItem> : <DropdownMenuItem onSelect={copy}><CopyIcon /> Copy source</DropdownMenuItem>}
+            {draw && !file && <DropdownMenuItem onSelect={() => drawn(saveSvg)}><DownloadIcon /> Download SVG</DropdownMenuItem>}
+            {draw && !file && <DropdownMenuItem onSelect={() => drawn(savePng)}><ImageDownIcon /> Download PNG</DropdownMenuItem>}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

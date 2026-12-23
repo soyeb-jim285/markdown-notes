@@ -57,7 +57,7 @@ export function Palette({ open, onOpenChange, notes, actions, onNote, onSearch }
 const SHORTCUTS: [string, [string, string[]][]][] = [
   ['Everywhere', [['Go to a note or run a command', KEYS.palette], ['New note', KEYS.new], ['Search all notes', KEYS.search], ['Save now', KEYS.save], ['Switch between editor, both and preview', KEYS.view], ['Show or hide the notes list', KEYS.sidebar], ['This help', KEYS.help]]],
   ['In the editor', [['Bold', [MOD, 'B']], ['Italic', [MOD, 'I']], ['Code', [MOD, 'E']], ['Strikethrough', [MOD, 'Shift', 'X']], ['Find and replace', [MOD, 'F']], ['Insert a block', ['/']], ['Menu of the browser', ['Shift', 'Right-click']], ['Link a note', ['[', '[']], ['Leave the editor', ['Esc', 'Tab']]]],
-  ['On a diagram, plot or chart', [['Zoom in, zoom out', ['+', '-']], ['Zoom at the pointer', [MOD, 'Wheel']], ['Move', ['Arrows']], ['Reset', ['0']], ['Fill the window', ['F']], ['Back to the note', ['Esc']]]],
+  ['On a diagram, plot, chart or image', [['Zoom in, zoom out', ['+', '-']], ['Zoom at the pointer', [MOD, 'Wheel']], ['Move', ['Arrows']], ['Reset', ['0']], ['Fill the window', ['F']], ['Back to the note', ['Esc']]]],
   ['On the divider', [['Move it', ['←', '→']], ['Collapse or restore the editor', ['Enter']]]],
 ]
 

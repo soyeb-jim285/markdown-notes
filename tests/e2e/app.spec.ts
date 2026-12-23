@@ -419,6 +419,37 @@ test('notes can be created, found, pinned, deleted and brought back', async ({ p
   await expect(page.getByLabel('Title', { exact: true })).toHaveValue(title)
 })
 
+test('an image fills the window, zooms and can be saved', async ({ page }) => {
+  const png = Buffer.from(await page.evaluate(() => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 800, height: 400 })
+    canvas.getContext('2d')!.fillRect(0, 0, 400, 400)
+    return canvas.toDataURL('image/png').split(',')[1]
+  }), 'base64')
+  const { url } = await (await page.request.post('/api/attachments?name=half.png', { data: png, headers: { 'Content-Type': 'image/png' } })).json()
+  await note(page, `Look:\n\n![half](${url})\n\n[![linked](${url})](https://example.com)`)
+  const image = preview(page).getByAltText('half')
+  await expect(preview(page).getByAltText('linked')).not.toHaveAttribute('data-zoom')
+  await image.click()
+  const dialog = page.getByRole('dialog')
+  const large = dialog.getByAltText('half')
+  await expect(large).toBeVisible()
+  const width = async () => (await large.boundingBox())!.width
+  expect(await width()).toBeCloseTo(1440 - 32, 0)
+  expect(await dialog.boundingBox()).toEqual({ x: 0, y: 0, width: 1440, height: 900 })
+  await page.keyboard.press('+')
+  await expect.poll(width).toBeCloseTo((1440 - 32) * 1.25, 0)
+  await dialog.getByRole('button', { name: 'More for this image' }).click()
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('menuitem', { name: 'Download image' }).click()])
+  expect(download.suggestedFilename()).toBe('half.png')
+  expect(readFileSync(await download.path()).equals(png)).toBe(true)
+  await expect(page.getByRole('menu')).toHaveCount(0) // while it closes, Escape belongs to the menu
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(image).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(large).toBeVisible()
+})
+
 test('a pasted image is uploaded and shown, an SVG is refused', async ({ page }) => {
   await note(page)
   await editor(page).click()
