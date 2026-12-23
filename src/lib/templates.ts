@@ -1,0 +1,20 @@
+/** Blocks for the insert menu and for "/". `$0` is where the cursor goes. */
+export const TEMPLATES: { group: string; name: string; hint: string; text: string }[] = [
+  { group: 'Text', name: 'Table', hint: 'rows and columns', text: '| $0Name | Amount |\n| ---- | -----: |\n| One  |      1 |\n| Two  |      2 |' },
+  { group: 'Text', name: 'Task list', hint: 'things to tick off', text: '- [ ] $0\n- [ ] ' },
+  { group: 'Text', name: 'Callout', hint: 'note, tip, important, warning, caution', text: '> [!NOTE]\n> $0' },
+  { group: 'Text', name: 'Code block', hint: 'with colours', text: '```js\n$0\n```' },
+  { group: 'Text', name: 'Collapsible section', hint: 'opens on click', text: '<details>\n<summary>$0More</summary>\n\nHidden text.\n\n</details>' },
+  { group: 'Text', name: 'Footnote', hint: 'a note below the text', text: 'Text with a note.[^1]\n\n[^1]: $0' },
+  { group: 'Text', name: 'Math block', hint: 'LaTeX', text: '$$\n$0\\int_0^1 x^2 \\, dx = \\frac{1}{3}\n$$' },
+  { group: 'Plots and charts', name: 'Function plot', hint: 'y = f(x) with sliders', text: '```plot\ntitle: $0Damped wave\nx: 0..20\ny = a exp(-x/8) sin(x)\na = 2 [0..5]\n```' },
+  { group: 'Plots and charts', name: 'Equation', hint: 'x and y on both sides', text: '```plot\ntitle: $0Circle\naspect: equal\nx: -5..5\nx^2 + y^2 = 9\n```' },
+  { group: 'Plots and charts', name: 'Curve and points', hint: 'parametric, measured data', text: '```plot\ntitle: $0Circle\naspect: equal\n(2cos(t), 2sin(t)) t: 0..2pi "Circle"\npoints: (0, 2) (2, 0) (0, -2) (-2, 0) "Corners"\nx: -4..4\n```' },
+  { group: 'Plots and charts', name: 'Bar chart', hint: 'compare amounts', text: '```chart\ntype: bar\ntitle: $0Sales\nMonth, North, South\nJan, 12, 9\nFeb, 15, 11\nMar, 14, 16\n```' },
+  { group: 'Plots and charts', name: 'Line chart', hint: 'change over time', text: '```chart\ntype: line\ntitle: $0Visitors\nWeek, Visitors\n1, 120\n2, 180\n3, 165\n4, 240\n```' },
+  { group: 'Plots and charts', name: 'Pie chart', hint: 'parts of a whole', text: '```chart\ntype: pie\ntitle: $0Time\nPart, Hours\nWriting, 5\nReading, 3\nMeetings, 2\n```' },
+  { group: 'Diagrams', name: 'Flowchart', hint: 'steps and decisions', text: '```mermaid\nflowchart LR\n  A[$0Start] --> B{Ready?}\n  B -->|yes| C[Go]\n  B -->|no| A\n```' },
+  { group: 'Diagrams', name: 'Sequence diagram', hint: 'who talks to whom', text: '```mermaid\nsequenceDiagram\n  participant B as $0Browser\n  participant S as Server\n  B->>S: Request\n  S-->>B: Answer\n```' },
+  { group: 'Diagrams', name: 'State diagram', hint: 'states and changes', text: '```mermaid\nstateDiagram-v2\n  [*] --> $0Draft\n  Draft --> Published\n  Published --> [*]\n```' },
+  { group: 'Diagrams', name: 'Gantt chart', hint: 'a schedule', text: '```mermaid\ngantt\n  title $0Plan\n  dateFormat YYYY-MM-DD\n  section Work\n  Design :a, 2026-01-05, 5d\n  Build  :after a, 8d\n```' },
+]

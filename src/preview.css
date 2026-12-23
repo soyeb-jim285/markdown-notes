@@ -1,0 +1,251 @@
+@layer components {
+  .preview-scroll {
+    overflow-x: hidden;
+    overflow-anchor: none;
+  }
+  .prose,
+  .backlinks {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-inline: 1.75rem;
+  }
+  .prose {
+    padding-block: 1.5rem 4rem;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+  /* "contain" keeps raw HTML in a note inside its own block. */
+  .prose > .block-line {
+    contain: layout;
+  }
+  .prose > .block-line + .block-line,
+  .prose :is(p, ul, ol, dl, blockquote, pre, .code-block, .table-wrap, .figure, details, hr, [data-math="block"]):not(:first-child) {
+    margin-top: 0.9em;
+  }
+  .prose li > :is(ul, ol) {
+    margin-top: 0.25em !important;
+  }
+
+  .prose :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .prose > .block-line + .block-line:has(> div > :is(h1, h2)) {
+    margin-top: 2rem;
+  }
+  .prose > .block-line + .block-line:has(> div > :is(h3, h4, h5, h6)) {
+    margin-top: 1.5rem;
+  }
+  .prose > .block-line:has(> div > :is(h1, h2, h3, h4, h5, h6)) + .block-line {
+    margin-top: 0.55rem;
+  }
+  .prose h1 { font-size: 1.9rem; letter-spacing: -0.025em; }
+  .prose h2 { font-size: 1.4rem; }
+  .prose h3 { font-size: 1.15rem; }
+  .prose :is(h4, h5, h6) { font-size: 1rem; }
+  .prose .heading-link {
+    margin-left: 0.15em;
+    color: var(--muted-foreground);
+    font-weight: 400;
+    text-decoration: none;
+    opacity: 0;
+  }
+  .prose :is(h1, h2, h3, h4, h5, h6):hover .heading-link,
+  .prose .heading-link:focus-visible {
+    opacity: 1;
+  }
+
+  .prose a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .prose a:hover {
+    text-decoration-color: currentColor;
+  }
+  .prose a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .prose a.dead {
+    color: var(--caution);
+    text-decoration-style: dashed;
+    text-decoration-color: currentColor;
+  }
+  .prose .external-image {
+    display: inline-block;
+    padding: 0.35em 0.75em;
+    border: 1px dashed var(--input);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .prose strong { font-weight: 700; }
+  .prose :is(ul, ol) { padding-left: 1.5em; }
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose ul ul { list-style: circle; }
+  .prose li::marker { color: var(--muted-foreground); }
+  .prose li + li { margin-top: 0.25em; }
+  .prose li.task {
+    list-style: none;
+    margin-left: -1.5em;
+    padding-left: 1.6em;
+    text-indent: 0;
+    position: relative;
+  }
+  .prose li.task input[type="checkbox"] {
+    position: absolute;
+    left: 0;
+    top: 0.32em;
+    width: 1.05em;
+    height: 1.05em;
+    accent-color: var(--primary);
+  }
+  .prose li.task:has(> input:checked),
+  .prose li.task:has(> p > input:checked) > p {
+    color: var(--muted-foreground);
+  }
+  .prose dt { font-weight: 700; }
+  .prose dd { padding-left: 1.25em; }
+  .prose :is(sub, sup) { font-size: 0.75em; line-height: 0; }
+  .prose hr { border: 0; border-top: 1px solid var(--input); margin-block: 1.6rem 0; }
+  .prose img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
+  .prose :is(video, audio) { max-width: 100%; }
+  .prose kbd {
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--input);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+  }
+
+  .prose blockquote {
+    padding-left: 1.1em;
+    border-left: 3px solid var(--input);
+    color: var(--muted-foreground);
+  }
+  .prose blockquote.callout {
+    --tone: var(--note);
+    padding: 0.7em 1em 0.8em;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--tone) 9%, var(--background));
+    color: var(--foreground);
+  }
+  .prose blockquote.callout-tip { --tone: var(--tip); }
+  .prose blockquote.callout-important { --tone: var(--important); }
+  .prose blockquote.callout-warning { --tone: var(--warning); }
+  .prose blockquote.callout-caution { --tone: var(--caution); }
+  .prose .callout-title {
+    color: var(--tone);
+    font-family: var(--font-sans);
+    font-size: 0.95em;
+    font-weight: 700;
+  }
+  .prose .callout-title + * { margin-top: 0.2em !important; }
+
+  .prose code {
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+    background: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    font-variant-ligatures: none;
+  }
+  .prose .code-block { position: relative; }
+  .prose pre {
+    overflow-x: auto;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-lg);
+    background: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .prose pre:focus-visible { outline: 2px solid var(--ring); }
+  .prose pre code { padding: 0; background: none; font-size: inherit; white-space: pre; }
+  .prose .copy-code {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+  }
+  @media (hover: hover) {
+    .prose .copy-code { opacity: 0; }
+    .prose .code-block:hover .copy-code,
+    .prose .copy-code:focus-visible { opacity: 1; }
+  }
+  .prose .hljs-comment, .prose .hljs-quote, .prose .hljs-meta { color: var(--muted-foreground); font-style: italic; }
+  .prose .hljs-keyword, .prose .hljs-selector-tag, .prose .hljs-literal, .prose .hljs-section, .prose .hljs-type { color: var(--code-keyword); }
+  .prose .hljs-string, .prose .hljs-regexp, .prose .hljs-addition, .prose .hljs-symbol { color: var(--code-string); }
+  .prose .hljs-number, .prose .hljs-attr, .prose .hljs-attribute, .prose .hljs-variable, .prose .hljs-template-variable { color: var(--code-number); }
+  .prose .hljs-title, .prose .hljs-name, .prose .hljs-built_in, .prose .hljs-selector-class, .prose .hljs-selector-id { color: var(--code-name); }
+  .prose .hljs-deletion { color: var(--caution); }
+
+  .prose .table-wrap { overflow-x: auto; font-family: var(--font-sans); font-size: 0.9375rem; }
+  .prose table { border-collapse: collapse; line-height: 1.45; }
+  .prose :is(th, td) { padding: 0.45em 0.9em; border-bottom: 1px solid var(--border); text-align: left; font-variant-numeric: tabular-nums; }
+  .prose :is(th, td)[align="right"] { text-align: right; }
+  .prose :is(th, td)[align="center"] { text-align: center; }
+  .prose thead th { border-bottom: 2px solid var(--input); font-weight: 650; }
+
+  .prose details { padding: 0.6em 1em; border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .prose summary { cursor: pointer; font-family: var(--font-sans); font-weight: 600; }
+
+  .prose .properties {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.2rem 1.25rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+  }
+  .prose .properties dt { color: var(--muted-foreground); font-weight: 500; }
+  .prose .properties dd { padding: 0; }
+
+  .prose .footnotes { font-size: 0.9em; }
+  .prose .footnotes-sep { margin-block: 2rem 1rem; }
+  .prose .footnote-ref a { text-decoration: none; }
+
+  .prose [data-math="block"] { display: block; overflow-x: auto; overflow-y: hidden; padding-block: 0.2em; text-align: center; }
+  .prose .katex { font-size: 1.12em; }
+  .prose .katex-display { margin: 0; }
+  .prose .math-error { color: var(--caution); font-family: var(--font-mono); font-size: 0.85em; text-align: left; }
+  .prose .math-error small { display: block; font-family: var(--font-sans); }
+  .prose .math-error[data-math="inline"] small { display: inline; margin-left: 0.6em; }
+
+  .figure { font-family: var(--font-sans); line-height: 1.4; }
+  .figure pre { padding: 0; border-radius: 0; background: none; }
+
+  .backlinks { padding-bottom: 4rem; }
+  .backlinks h2 { padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.875rem; font-weight: 650; color: var(--muted-foreground); }
+  .backlinks ul { margin-top: 0.4rem; }
+  .backlinks button { display: block; width: 100%; padding: 0.45rem 0.75rem; margin-left: -0.75rem; border-radius: var(--radius-md); text-align: left; font-size: 0.875rem; }
+  .backlinks button:hover { background: var(--muted); }
+  .backlinks button:focus-visible { outline: 2px solid var(--ring); }
+  .backlinks strong { display: block; font-weight: 600; }
+  .backlinks span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground); }
+
+  @media (max-width: 640px) {
+    .prose, .backlinks { padding-inline: 1.1rem; }
+    .prose { font-size: 1rem; }
+  }
+}

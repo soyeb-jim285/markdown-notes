@@ -1,0 +1,399 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
+@import "@fontsource-variable/literata/wght.css";
+@import "@fontsource-variable/literata/wght-italic.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "./preview.css";
+/* ejected from shadcn@4.24.1 */
+@theme inline {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* Custom variants */
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+    --font-serif: 'Literata Variable', Georgia, serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --color-editor: var(--editor);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #fcfdfb;
+    --foreground: #16231e;
+    --editor: #f3f7f0;
+    --card: #fcfdfb;
+    --card-foreground: #16231e;
+    --popover: #ffffff;
+    --popover-foreground: #16231e;
+    --primary: #2746c4;
+    --primary-foreground: #ffffff;
+    --secondary: #e4ecdf;
+    --secondary-foreground: #16231e;
+    --muted: #edf2ea;
+    --muted-foreground: #52635a;
+    --accent: #e4ecdf;
+    --accent-foreground: #16231e;
+    --destructive: #b3261e;
+    --border: #d5dfd1;
+    --input: #c3d0c0;
+    --ring: #2746c4;
+    --radius: 0.5rem;
+    --sidebar: #e8efe4;
+    --sidebar-foreground: #16231e;
+    --sidebar-primary: #2746c4;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #d6e2d1;
+    --sidebar-accent-foreground: #16231e;
+    --sidebar-border: #d5dfd1;
+    --sidebar-ring: #2746c4;
+    --code-string: #1b6e3c;
+    --code-keyword: #7a2fb5;
+    --code-number: #9a4a00;
+    --code-name: #1c5fae;
+    --highlight: #ffe9a3;
+    --grid-line: #edf3ea;
+    --note: #1c5fae;
+    --tip: #1b6e3c;
+    --important: #7a2fb5;
+    --warning: #8a5a00;
+    --caution: #b3261e;
+}
+
+.dark {
+    color-scheme: dark;
+    --background: #17211d;
+    --foreground: #e4ece7;
+    --editor: #131c18;
+    --card: #17211d;
+    --card-foreground: #e4ece7;
+    --popover: #1f2b26;
+    --popover-foreground: #e4ece7;
+    --primary: #9db2ff;
+    --primary-foreground: #101b3d;
+    --secondary: #26352f;
+    --secondary-foreground: #e4ece7;
+    --muted: #202d27;
+    --muted-foreground: #a0b1a8;
+    --accent: #2a3a33;
+    --accent-foreground: #e4ece7;
+    --destructive: #ff9a90;
+    --border: #2c3a34;
+    --input: #3b4d45;
+    --ring: #9db2ff;
+    --radius: 0.5rem;
+    --sidebar: #0f1714;
+    --sidebar-foreground: #e4ece7;
+    --sidebar-primary: #9db2ff;
+    --sidebar-primary-foreground: #101b3d;
+    --sidebar-accent: #22302a;
+    --sidebar-accent-foreground: #e4ece7;
+    --sidebar-border: #2c3a34;
+    --sidebar-ring: #9db2ff;
+    --code-string: #8fd3a6;
+    --code-keyword: #d7a6ff;
+    --code-number: #f2b679;
+    --code-name: #8cc7ff;
+    --highlight: #5a4b12;
+    --grid-line: #1e2a25;
+    --note: #8cc7ff;
+    --tip: #8fd3a6;
+    --important: #d7a6ff;
+    --warning: #f0c469;
+    --caution: #ff9a90;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overscroll-behavior: none;
+  }
+  mark {
+    @apply rounded-sm bg-(--highlight) text-foreground;
+  }
+}
+
+@layer components {
+  .wordmark {
+    font-size: 1.0625rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+  }
+  .title-field {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .title-field::placeholder {
+    color: var(--muted-foreground);
+  }
+  /* With a mouse, the menu button takes the place of the time instead of a column of its own. */
+  @media (hover: hover) {
+    li:is(:hover, :focus-within, :has([aria-expanded="true"])) > .note-row time {
+      visibility: hidden;
+    }
+  }
+
+  /* The divider: thin to look at, wide to grab. */
+  .divider {
+    @apply w-px bg-border transition-colors after:w-3;
+  }
+  .divider > div {
+    @apply h-9 w-1.5 rounded-full bg-input transition-colors;
+  }
+  .divider:is([data-separator="hover"], [data-separator="active"], :focus-visible) {
+    @apply bg-primary;
+  }
+  .divider:is([data-separator="hover"], [data-separator="active"], :focus-visible) > div {
+    @apply bg-primary;
+  }
+
+  /* Figures lie on squared paper. The squares move and grow with the picture. */
+  /* It covers everything, so nothing behind it needs a blur. */
+  [data-slot="dialog-overlay"]:has(+ .figure-window) {
+    display: none;
+  }
+  .figure-stage {
+    background-color: var(--background);
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  }
+  .figure-stage:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+  .figure-stage svg {
+    display: block;
+  }
+}
+
+/* Editor. Outside of the layers, because CodeMirror brings unlayered styles. */
+.editor .cm-editor {
+  height: 100%;
+  color: var(--foreground);
+  background: transparent;
+  font-size: 0.9063rem;
+}
+.editor .cm-editor.cm-focused {
+  outline: none;
+}
+.editor .cm-scroller {
+  font-family: var(--font-mono);
+  line-height: 1.7;
+  font-variant-ligatures: none;
+  overflow-anchor: none;
+}
+.editor .cm-content {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.5rem 40vh;
+  caret-color: var(--primary);
+}
+.editor .cm-line {
+  padding: 0;
+}
+.editor .cm-cursor {
+  border-left: 2px solid var(--primary);
+}
+.editor .cm-activeLine {
+  background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+.editor .cm-editor .cm-selectionBackground,
+.editor .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+}
+.editor .cm-selectionMatch,
+.editor .cm-searchMatch {
+  background: var(--highlight);
+}
+.editor .cm-searchMatch-selected {
+  outline: 2px solid var(--primary);
+}
+.editor .cm-placeholder {
+  color: var(--muted-foreground);
+}
+.editor .cm-tooltip.cm-tooltip-autocomplete {
+  @apply overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-lg;
+}
+.editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+  @apply max-h-72 p-1 font-sans text-sm;
+}
+.editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+  @apply flex items-center rounded-md px-2 py-1;
+}
+.editor .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  @apply bg-accent text-accent-foreground;
+}
+.editor .cm-tooltip.cm-tooltip-autocomplete > ul > completion-section {
+  @apply border-0 px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground;
+}
+.editor .cm-tooltip-autocomplete .cm-completionDetail {
+  @apply ml-auto pl-4 text-xs text-muted-foreground not-italic;
+}
+.editor .cm-tooltip-autocomplete .cm-completionMatchedText {
+  @apply font-semibold no-underline;
+}
+.editor .cm-panels {
+  @apply border-b bg-background font-sans text-foreground;
+}
+.editor .cm-panel.cm-search {
+  @apply flex flex-wrap items-center gap-1.5 p-2 pr-8 text-sm;
+}
+.editor .cm-panel.cm-search br {
+  flex-basis: 100%;
+}
+.editor .cm-panel .cm-textfield {
+  @apply m-0 h-7 rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30;
+}
+.editor .cm-panel .cm-button {
+  @apply m-0 h-7 cursor-default rounded-md border bg-secondary bg-none px-2 text-xs text-secondary-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50;
+}
+.editor .cm-panel label {
+  @apply m-0 flex items-center gap-1 text-xs;
+}
+.editor .cm-panel button[name="close"] {
+  @apply top-2 right-2 size-6 cursor-default rounded-md text-base text-foreground hover:bg-accent;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
