@@ -109,6 +109,17 @@ test('backlinks find aliases and headings but not code or longer titles', async 
   assert.deepEqual((await call('GET', `/api/notes/${target.id}/backlinks`)).body.backlinks.map((b: any) => [b.title, b.context]), [['Yes', 'see the plan']])
 })
 
+test('a long note made to be slow does not hold up search or backlinks', async () => {
+  const store = new Store(':memory:')
+  const slow = createApp(store, { user: testUser })
+  const made = store.create('ann', 'target', '')
+  for (const part of ['\n', '[', '[[', '[[a|', ' ', '1', '- ', '```\n', '~~~', '`', '*', '---\n']) store.create('ann', 'x', `needle [[target]] ${part.repeat(LIMITS.content / part.length - 40)} z`)
+  const start = performance.now()
+  for (const path of ['/api/search?q=needle', `/api/notes/${made.id}/backlinks`]) assert.equal((await slow.request(`http://${HOST}${path}`, { headers: { Host: HOST } })).status, 200)
+  const took = performance.now() - start
+  assert.ok(took < 5000, `${took} ms`)
+})
+
 test('changes from other sites are refused, reads and programs are not', async () => {
   const tryPost = async (headers: Record<string, string>) => (await call('POST', '/api/notes', {}, headers)).status
   assert.equal(await tryPost({ Origin: 'https://evil.example' }), 403)

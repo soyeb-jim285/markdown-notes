@@ -40,12 +40,14 @@ const note = (r: Row): Note => ({
   updatedAt: r.updated_at,
 })
 const withoutContent = ({ content: _, ...rest }: Note) => rest
+// Notes can be 500,000 characters long, and one slow pattern stops the server for everybody. So `^` is followed
+// by [ \t]*, never \s*, which would try each empty line again, and link text cannot hold another [.
 const plain = (text: string) =>
   text
     .replace(/^---\n[\s\S]*?\n---\n/, '')
-    .replace(/^\s*(```|~~~).*$/gm, '')
-    .replace(/\[\[(?:[^\]|\n]*\|)?([^\]\n]*)\]\]/g, '$1')
-    .replace(/^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?/gm, '')
+    .replace(/^[ \t]*(```|~~~).*$/gm, '')
+    .replace(/\[\[(?:[^[\]|\n]*\|)?([^[\]\n]*)\]\]/g, '$1')
+    .replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+(?:\[[ xX]\][ \t]+)?/gm, '')
     .replace(/[#>*_`~|[\]]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
