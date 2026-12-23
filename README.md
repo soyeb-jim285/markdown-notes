@@ -140,3 +140,7 @@ There is one place on each side.
 3. **`src/app.tsx`, `onSignedOut`**: called for each 401. Today it opens a dialog. Send the browser to your sign-in route from there. Unsaved text is still in the browser when the person comes back.
 
 The name in the sidebar comes from `GET /api/me`. The notes from the time before login belong to the owner `local`. To hand them over, stop the app and change `owner_id` in the tables `notes` and `attachments`.
+
+## License
+
+[MIT](LICENSE)
